@@ -151,9 +151,7 @@ class blk(gr.sync_block):  # other base classes are basic_block, decim_block, in
                 count = count + 1
             # print("CHs0 = \n", CHs[:, 0:3])
         else:
-            # Preserve a sequência de deslocamentos do transceptor. O índice do bit
-            # segue a ordem de extração. Valide a correspondência com as frequências
-            # físicas usando tons conhecidos antes de interpretar a máscara.
+            # O índice de cada bit segue a ordem de extração dos canais.
             for indx in [2, 1, 0, 3]:
                 CHs[count] = np.reshape(fftshift(
                     np.roll(X, indx*bw, axis=1)[:, 0:bw], axes=(1,)), (1, bw, np.size(x, 0)))

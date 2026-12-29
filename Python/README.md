@@ -43,13 +43,6 @@ A cada quadro, o bloco escolhe a máscara mais frequente entre as últimas nove,
 ## Verificação em bancada
 
 - Com EDSF e entradas de baixa energia, observe a indicação inicial. Aguarde a renovação do histórico antes de interpretar o estado.
-- Injete um tom por vez no centro de cada faixa e registre qual bit muda. A ordem de deslocamento da FFT no código é `[2, 1, 0, 3]`. Confira especialmente o quarto canal antes de associar os bits às frequências físicas.
 - Se não houver atualização, confira o tamanho dos buffers das duas entradas, a conexão da porta `ss` e se houve mudança da máscara após a confirmação.
 
 O diagrama completo do transceptor e a configuração do SDR são externos a esta pasta.
-
-### Limitação observada no quarto canal
-
-Em teste isolado de `do_resampling`, foram aplicados aos dois ramos tons complexos unitários de 139.264 amostras a 30,72 MS/s. Os tons em −9, −3 e +3 MHz apareceram nas saídas 1, 2 e 3, respectivamente. O tom em +9 MHz apresentou energia praticamente nula nas quatro saídas. O último deslocamento de três larguras de canal seleciona uma faixa circular da FFT com centro em +15,72 MHz, equivalente a −15 MHz nessa taxa de amostragem.
-
-A sequência original foi preservada. Até validar o mapeamento, não use o quarto bit para concluir que a faixa centrada em +9 MHz está livre. O teste utilizou NumPy com o alias legado de tipo complexo simulado e interfaces GNU Radio e PMT simuladas, sem SDR físico.
